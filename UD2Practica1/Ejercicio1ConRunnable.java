@@ -1,0 +1,52 @@
+package UD2Practica1;
+
+import java.util.Scanner;
+
+class tareaConRunnable implements Runnable {
+    int cantidadSecuencia;
+    int a = 0;
+    int b = 1;
+
+    // Constructor
+    tareaConRunnable(int cantidadSecuencia) {
+        this.cantidadSecuencia = cantidadSecuencia;
+    }
+
+    @Override
+    public void run() {
+        System.out.println("Fibonacci con Runnable:");
+        for (int i = 2; i < cantidadSecuencia; i++) {
+            int siguiente = a + b;
+            a = b;
+            b = siguiente;
+            System.err.print(a + " ");
+        }
+    }
+
+}
+
+public class Ejercicio1ConRunnable {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        boolean noEsEntero = true;
+        int numeroEntero = 0;
+        // Petición de cantidad números de la secuencia con control de errores
+        do {
+            try {
+                noEsEntero = false;
+                System.out.print("Introduce cuantos números quieres ver de la secuencia: ");
+                numeroEntero = Integer.parseInt(scanner.nextLine());
+
+            } catch (Exception e) {
+                noEsEntero = true;
+                System.out.println("¡ERROR! Debes introducir un número entero");
+            }
+        } while (noEsEntero);
+        // Creación del hilo
+        tareaConRunnable tarea = new tareaConRunnable(numeroEntero);
+        Thread hilo = new Thread(tarea);
+        hilo.start();
+        scanner.close();
+    }
+
+}
