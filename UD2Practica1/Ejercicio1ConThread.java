@@ -50,5 +50,6 @@ public class Ejercicio1ConThread{
         } while (noEsEntero);
         // Creación del hilo
         new hiloConThread(numeroEntero).start();
+        scanner.close();
     }
 }
