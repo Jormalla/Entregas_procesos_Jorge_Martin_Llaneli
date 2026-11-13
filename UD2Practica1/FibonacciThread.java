@@ -31,7 +31,7 @@ class hiloConThread extends Thread {
  * 
  * MAIN
  */
-public class Ejercicio1ConThread{
+public class FibonacciThread{
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean noEsEntero = true;

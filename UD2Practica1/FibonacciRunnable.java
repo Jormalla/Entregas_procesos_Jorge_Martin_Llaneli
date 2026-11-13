@@ -25,7 +25,7 @@ class tareaConRunnable implements Runnable {
 
 }
 
-public class Ejercicio1ConRunnable {
+public class FibonacciRunnable {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean noEsEntero = true;
