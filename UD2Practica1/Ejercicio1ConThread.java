@@ -8,9 +8,11 @@ import java.util.Scanner;
  */
 class hiloConThread extends Thread {
     int cantidadSecuencia;
+
     hiloConThread(int cantidadSecuencia){
         this.cantidadSecuencia = cantidadSecuencia;
     }
+
     int a = 0;
     int b = 1;
     public void run() {
@@ -34,6 +36,7 @@ public class Ejercicio1ConThread{
         Scanner scanner = new Scanner(System.in);
         boolean noEsEntero = true;
         int numeroEntero = 0;
+        // Petición de cantidad números de la secuencia con control de errores
         do {
             try {
                 noEsEntero = false;
@@ -45,7 +48,7 @@ public class Ejercicio1ConThread{
                 System.out.println("¡ERROR! Debes introducir un número entero");
             }
         } while (noEsEntero);
-        // Primero thread
+        // Creación del hilo
         new hiloConThread(numeroEntero).start();
     }
 }
