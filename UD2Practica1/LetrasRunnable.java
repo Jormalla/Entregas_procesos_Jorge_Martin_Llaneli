@@ -37,4 +37,6 @@ public class LetrasRunnable {
         Thread hilo3 = new Thread(tarea3);
         hilo3.start();
     }
+
+    // Al igual que con thread, se ejecutan de forma desordenada y aleatoria. Y al sustituir start() por run() se ejecutan en orden
 }
