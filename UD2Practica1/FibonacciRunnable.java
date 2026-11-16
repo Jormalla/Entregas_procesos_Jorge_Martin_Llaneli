@@ -2,13 +2,13 @@ package UD2Practica1;
 
 import java.util.Scanner;
 
-class tareaConRunnable implements Runnable {
+class TareaConRunnable implements Runnable {
     int cantidadSecuencia;
     int a = 0;
     int b = 1;
 
     // Constructor
-    tareaConRunnable(int cantidadSecuencia) {
+    TareaConRunnable(int cantidadSecuencia) {
         this.cantidadSecuencia = cantidadSecuencia;
     }
 
@@ -43,7 +43,8 @@ public class FibonacciRunnable {
             }
         } while (noEsEntero);
         // Creación del hilo
-        tareaConRunnable tarea = new tareaConRunnable(numeroEntero);
+        
+        TareaConRunnable tarea = new TareaConRunnable(numeroEntero);
         Thread hilo = new Thread(tarea);
         hilo.start();
         scanner.close();

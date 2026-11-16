@@ -1,28 +1,35 @@
 package UD2Practica1;
 
-import java.util.Scanner;
-
-class hiloConThread extends Thread{
+class HiloConThread extends Thread {
     char letra;
     int numero;
+
+    HiloConThread(char letra, int numero) {
+        this.letra = letra;
+        this.numero = numero;
+    }
+
+    public void run() {
+        for (int i = 0; i < numero; i++) {
+            System.out.print(letra + " ");
+        }
+    }
 
 }
 
 public class LetrasThread {
     public static void main(String[] args) {
-        boolean noEsEntero;
-        int numeroEntero = 0;
-        Scanner scanner = new Scanner(System.in);
-       do {
-            try {
-                noEsEntero = false;
-                System.out.print("Introduce cuantos números quieres ver de la secuencia: ");
-                numeroEntero = Integer.parseInt(scanner.nextLine());
-
-            } catch (Exception e) {
-                noEsEntero = true;
-                System.out.println("¡ERROR! Debes introducir un número entero");
-            }
-        } while (noEsEntero);  
+        int numero = 1000;
+        // PRIMER HILO
+        new HiloConThread('t', numero).start();
+        // SEGUNDO HILO
+        new HiloConThread('x', numero).start();
+        // TERCER HILO
+        new HiloConThread('a', numero).start();
     }
+
+    // Al principio, antes de ejecutar, pensaba que saldrían en orden, pero lo
+    // cierto es que cada uno se ejecutó sin un orden, es decir, no sigue el orden
+    // del main. No sale siempreen el mismo orden.
+    // Si en vez de .start() hago el run(), entonces si se ejecutan en orden.
 }

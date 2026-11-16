@@ -6,10 +6,10 @@ import java.util.Scanner;
  * 
  * Hilo con thread
  */
-class hiloConThread extends Thread {
+class HiloConThread extends Thread {
     int cantidadSecuencia;
 
-    hiloConThread(int cantidadSecuencia){
+    HiloConThread(int cantidadSecuencia){
         this.cantidadSecuencia = cantidadSecuencia;
     }
 
@@ -49,7 +49,7 @@ public class FibonacciThread{
             }
         } while (noEsEntero);
         // Creación del hilo
-        new hiloConThread(numeroEntero).start();
+        new HiloConThread(numeroEntero).start();
         scanner.close();
     }
 }
