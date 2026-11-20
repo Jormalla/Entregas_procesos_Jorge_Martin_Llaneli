@@ -9,7 +9,7 @@ class HiloSumaThread extends Thread{
 
     public void run(){
         int sumatoria = 0;
-        for (int i = 0; i < numero; i++) {
+        for (int i = 0; i <= numero; i++) {
             sumatoria += i;
         }
         System.out.println("Suma calculada por el hilo " + getName() + ": " + sumatoria);
