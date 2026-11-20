@@ -6,6 +6,7 @@ import java.util.List;
 class HiloPingSecuencial implements Runnable {
     List<String> listaPings;
 
+    // Constructor de hilo secuencial -> String var -> esto lo que hace es que me permita introducir tantos parametros (del mismo tipo) como desee sin especificarlo
     HiloPingSecuencial(String... pings) {
         List<String> lista = new ArrayList<>();
         for (String ping : pings) {
@@ -15,6 +16,7 @@ class HiloPingSecuencial implements Runnable {
         this.listaPings = lista;
     }
 
+    // Método que crea un proceso ping
     void crearProceso(String pingALanzar) throws Exception {
         ProcessBuilder procesoPing = new ProcessBuilder("ping", "-n", "1", pingALanzar);
         procesoPing.inheritIO();
@@ -22,12 +24,14 @@ class HiloPingSecuencial implements Runnable {
         p.waitFor();
     }
 
+    // Método que crea varios procesos ping
     void crearVariosProcesos(List<String> listaDePings) throws Exception{
         for (String ping : listaDePings) {
             crearProceso(ping);
         }
     }
 
+    // Método run que ejecuta el hilo
     @Override
     public void run() {
         try {
