@@ -15,7 +15,7 @@ class TareaConRunnable implements Runnable {
     @Override
     public void run() {
         System.out.println("Fibonacci con Runnable:");
-        for (int i = 2; i < cantidadSecuencia; i++) {
+        for (int i = 1; i <= cantidadSecuencia; i++) {
             int siguiente = a + b;
             a = b;
             b = siguiente;
