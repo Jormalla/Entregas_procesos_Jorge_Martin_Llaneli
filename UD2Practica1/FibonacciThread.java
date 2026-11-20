@@ -21,7 +21,7 @@ class HiloConThread extends Thread {
             int siguiente = a + b;
             a = b;
             b = siguiente;
-            System.err.print(a + " ");
+            System.out.print(a + " ");
         }
     }
 }

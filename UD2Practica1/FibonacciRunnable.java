@@ -19,7 +19,7 @@ class TareaConRunnable implements Runnable {
             int siguiente = a + b;
             a = b;
             b = siguiente;
-            System.err.print(a + " ");
+            System.out.print(a + " ");
         }
     }
 
