@@ -40,7 +40,7 @@ public class EjercicioSemaforos {
                         cantidad++;
                         sem.release();
                     } catch (InterruptedException e) {
-                        return;
+                        e.printStackTrace();
                     }
 
                 }
@@ -54,14 +54,15 @@ public class EjercicioSemaforos {
                 .repeat(REPETICIONES);
 
         // COMPLETAR 1: crea el semáforo con 1 permiso (un hilo a la vez)
-        Semaphore s = new Semaphore(1);
+        sem = new Semaphore(1);
         char[] vocales = { 'a', 'e', 'i', 'o', 'u' };
         Thread[] hilos = new Thread[5];
 
         // COMPLETAR 2: para cada vocal, crea su Contador, mételo en un Thread,
         // guárdalo en el array "hilos" y arráncalo
         for (int i = 0; i < vocales.length; i++) {
-            hilos[i] = new Thread(new Contador(vocales[i]));
+            Contador contador = new Contador(vocales[i]);
+            hilos[i] = new Thread(contador);
             hilos[i].start();
         }
 
