@@ -1,6 +1,9 @@
 package Practica1;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
+import java.util.concurrent.Semaphore;
 
 public class Restaurante {
     /**
@@ -73,13 +76,48 @@ public class Restaurante {
         return numeroAComprobar;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
+
+        Semaforo.semaforoBocadillos = new Semaphore(1);
+        Semaforo.semaforoCaja = new Semaphore(1);
+        Semaforo.semaforoPizza = new Semaphore(1);
 
         Scanner scanner = new Scanner(System.in);
         // Pide los datos
         int cantidadClientes = pideNumeroEnteroPositivo("Introduce el número de clientes",
                 "¡ERROR! Debes ingresar un número positivo", scanner);
         
+        scanner.close();
+
+        // Cocineros
+        Pizzero pizzero = new Pizzero();
+        Bocatero bocatero = new Bocatero();
+        // Hilos cocineros
+        Thread hiloBocatero = new Thread(bocatero);
+        Thread hiloPizzero = new Thread(pizzero);
+        hiloBocatero.start();
+        hiloPizzero.start();
+
+        // ======== HILOS =========
+        List<Thread> hilos = new ArrayList<>();
+        hilos.add(hiloPizzero);
+        hilos.add(hiloBocatero);
+
+        // Creo los clientes y los agrego a los hilos
+        for (int i = 0; i < cantidadClientes; i++) {
+            Cliente cliente = new Cliente();
+            Thread hiloCliente = new Thread(cliente);
+            hiloCliente.start();
+            hilos.add(hiloCliente);
+        }
+
+        for (Thread hilo : hilos) {
+            hilo.join();
+        }
         
+        System.out.println("CAJA: " + VariablesComunes.caja + " €");
+        System.out.println("PIZZAS VENDIDAS: " + VariablesComunes.pizzasVendidas);
+        System.out.println("BOCADILLOS VENDIDOS: " + VariablesComunes.bocadillosVendidos);
+
     }
 }

@@ -75,8 +75,11 @@ public class Cliente implements Runnable {
             calcularSemaforo();
             semaforo.acquire();
             cogerProductoElegido();
-            pagarEnCaja();
             semaforo.release();
+            Semaforo.semaforoCaja.acquire();
+            pagarEnCaja();
+            Semaforo.semaforoCaja.release();
+
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
