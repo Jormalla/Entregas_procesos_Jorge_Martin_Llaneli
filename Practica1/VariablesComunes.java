@@ -11,4 +11,5 @@ public class VariablesComunes {
     public static int pizzasHechas = 0;
     public static int bocadillosHechos = 0;
     public static int ingresos = 0;
+    public static int cantidadClientes;
 }
