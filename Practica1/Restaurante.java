@@ -84,7 +84,7 @@ public class Restaurante {
 
         Scanner scanner = new Scanner(System.in);
         // Pide los datos
-        int cantidadClientes = pideNumeroEnteroPositivo("Introduce el número de clientes",
+        int cantidadClientes = pideNumeroEnteroPositivo("Introduce el número de clientes: ",
                 "¡ERROR! Debes ingresar un número positivo", scanner);
         
         scanner.close();
