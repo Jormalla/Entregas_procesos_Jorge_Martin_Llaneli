@@ -1,4 +1,4 @@
-package UD2Practica1;
+package UD2EjerciciosThreadRunable;
 
 class TareaRunnable implements Runnable {
 

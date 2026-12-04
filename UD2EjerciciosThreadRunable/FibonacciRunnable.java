@@ -1,22 +1,20 @@
-package UD2Practica1;
+package UD2EjerciciosThreadRunable;
 
 import java.util.Scanner;
 
-/**
- * 
- * Hilo con thread
- */
-class HiloConThread extends Thread {
+class TareaConRunnable implements Runnable {
     int cantidadSecuencia;
+    int a = 0;
+    int b = 1;
 
-    HiloConThread(int cantidadSecuencia){
+    // Constructor
+    TareaConRunnable(int cantidadSecuencia) {
         this.cantidadSecuencia = cantidadSecuencia;
     }
 
-    int a = 0;
-    int b = 1;
+    @Override
     public void run() {
-        System.out.println("Fibonacci con thread:");
+        System.out.println("Fibonacci con Runnable:");
         for (int i = 1; i <= cantidadSecuencia; i++) {
             int siguiente = a + b;
             a = b;
@@ -24,14 +22,10 @@ class HiloConThread extends Thread {
             System.out.print(a + " ");
         }
     }
+
 }
 
-
-/**
- * 
- * MAIN
- */
-public class FibonacciThread{
+public class FibonacciRunnable {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean noEsEntero = true;
@@ -49,7 +43,11 @@ public class FibonacciThread{
             }
         } while (noEsEntero);
         // Creación del hilo
-        new HiloConThread(numeroEntero).start();
+        
+        TareaConRunnable tarea = new TareaConRunnable(numeroEntero);
+        Thread hilo = new Thread(tarea);
+        hilo.start();
         scanner.close();
     }
+
 }
