@@ -81,11 +81,15 @@ public class Cliente implements Runnable {
             decidirQueComer();
             calcularSemaforo();
             semaforo.acquire();
+            System.out.println("Cliente " + idCliente + ": Bloquea " + tipoAlimento);
             cogerProductoElegido();
             semaforo.release();
+            System.out.println("Cliente " + idCliente + ": Desbloquea " + tipoAlimento);
             Semaforo.semaforoCaja.acquire();
+            System.out.println("Cliente " + idCliente + ": Bloquea CAJA");
             pagarEnCaja();
             Semaforo.semaforoCaja.release();
+            System.out.println("Cliente " + idCliente + ": desbloquea CAJA");
 
         } catch (InterruptedException e) {
             e.printStackTrace();
