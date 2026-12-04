@@ -81,40 +81,43 @@ public class Restaurante {
         Semaforo.semaforoBocadillos = new Semaphore(1);
         Semaforo.semaforoCaja = new Semaphore(1);
         Semaforo.semaforoPizza = new Semaphore(1);
+        Semaforo.semaforoCierreRestaurante = new Semaphore(1);
 
         Scanner scanner = new Scanner(System.in);
         // Pide los datos
         int cantidadClientes = pideNumeroEnteroPositivo("Introduce el número de clientes: ",
                 "¡ERROR! Debes ingresar un número positivo", scanner);
-        
+
         scanner.close();
 
         // Cocineros
-        Pizzero pizzero = new Pizzero();
-        Bocatero bocatero = new Bocatero();
-        // Hilos cocineros
-        Thread hiloBocatero = new Thread(bocatero);
-        Thread hiloPizzero = new Thread(pizzero);
+        Thread hiloBocatero = new Thread(new Bocatero());
+        Thread hiloPizzero = new Thread(new Pizzero());
         hiloBocatero.start();
         hiloPizzero.start();
 
-        // ======== HILOS =========
-        List<Thread> hilos = new ArrayList<>();
-        hilos.add(hiloPizzero);
-        hilos.add(hiloBocatero);
-
-        // Creo los clientes y los agrego a los hilos
+        // Clientes
+        List<Thread> hilosClientes = new ArrayList<>();
         for (int i = 0; i < cantidadClientes; i++) {
-            Cliente cliente = new Cliente();
-            Thread hiloCliente = new Thread(cliente);
+            Thread hiloCliente = new Thread(new Cliente());
             hiloCliente.start();
-            hilos.add(hiloCliente);
+            hilosClientes.add(hiloCliente);
         }
 
-        for (Thread hilo : hilos) {
+        // Esperar a los clientes
+        for (Thread hilo : hilosClientes) {
             hilo.join();
         }
-        
+
+        // Despertar a los cocineros por si están bloqueados en un acquire() o un sleep()
+        hiloPizzero.interrupt();
+        hiloBocatero.interrupt();
+
+        // Esperar a que terminen los cocineros
+        hiloPizzero.join();
+        hiloBocatero.join();
+
+        // Muestra el resultado
         System.out.println("CAJA: " + VariablesComunes.caja + " €");
         System.out.println("PIZZAS VENDIDAS: " + VariablesComunes.pizzasVendidas);
         System.out.println("BOCADILLOS VENDIDOS: " + VariablesComunes.bocadillosVendidos);

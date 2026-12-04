@@ -10,14 +10,18 @@ public class Cliente implements Runnable {
     private int cantidadAlimento;
     private int cantidadAPagar;
     Semaphore semaforo;
+    private static int numeroCliente = 0;
+    private int idCliente;
 
     public Cliente() {
-
+        numeroCliente++;
+        this.idCliente = numeroCliente;
     }
 
     private void decidirQueComer() throws InterruptedException {
         tipoAlimento = ThreadLocalRandom.current().nextBoolean() ? "pizza" : "bocadillo";
         cantidadAlimento = (int) (Math.random() * CANTIDAD_MAXIMA) + CANTIDAD_MINIMA;
+        System.out.println("Cliente " + idCliente + ": Decidiendo que comer ...");
         Thread.sleep(10000);
     }
 
@@ -52,11 +56,13 @@ public class Cliente implements Runnable {
     private void cogerProductoElegido() throws InterruptedException {
         // ====== PIZZA =======
         if (tipoAlimento.equals("pizza")) {
+            System.out.println("Cliente " + idCliente + ": Cogiendo pizzas ...");
             int alimentosCogidos = cogerAlimento(VariablesComunes.pizzasMostrador, VariablesComunes.pizzasVendidas);
             cantidadAPagar = alimentosCogidos * VariablesComunes.PRECIO_PIZZAS;
 
             // ====== BOCADILLO ========
         } else {
+            System.out.println("Cliente " + idCliente + ": Cogiendo bocadillos ...");
             int alimentosCogidos = cogerAlimento(VariablesComunes.bocadillosMostrador,
                     VariablesComunes.bocadillosVendidos);
             cantidadAPagar = alimentosCogidos * VariablesComunes.PRECIO_BOCADILLOS;
@@ -65,6 +71,7 @@ public class Cliente implements Runnable {
     }
 
     private void pagarEnCaja() {
+        System.out.println("Cliente " + idCliente + ": PAGANDO EN CAJA");
         VariablesComunes.caja += cantidadAPagar;
     }
 
