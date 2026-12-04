@@ -7,4 +7,6 @@ public class VariablesComunes {
     public static boolean abierto;
     public static int pizzasMostrador;
     public static int bocadillosMostrador;
+    public static final int PRECIO_PIZZAS = 12;
+    public static final int PRECIO_BOCADILLOS = 6;
 }
