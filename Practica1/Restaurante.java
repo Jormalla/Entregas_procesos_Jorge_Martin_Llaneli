@@ -74,9 +74,11 @@ public class Restaurante {
     }
 
     public static void main(String[] args) {
+        final int PRECIO_PIZZAS = 12;
+        final int PRECIO_BOCADILLOS = 6;
         Scanner scanner = new Scanner(System.in);
         // Pide los datos
-        VariablesComunes.cantidadClientes = pideNumeroEnteroPositivo("Introduce el número de clientes",
+        int cantidadClientes = pideNumeroEnteroPositivo("Introduce el número de clientes",
                 "¡ERROR! Debes ingresar un número positivo", scanner);
         
         

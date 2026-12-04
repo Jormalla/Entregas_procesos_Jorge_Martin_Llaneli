@@ -24,7 +24,6 @@ public class Pizzero implements Runnable {
             estirarMasa();
             ponerIngredientes();
             cocinar();
-            VariablesComunes.pizzasHechas++;
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
