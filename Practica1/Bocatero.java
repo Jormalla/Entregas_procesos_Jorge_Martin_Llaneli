@@ -34,7 +34,9 @@ public class Bocatero implements Runnable {
                 ponerRestoIngredientes();
                 envolverBocadillo();
                 System.out.println("Bocatero: BOCADILLO TERMINADO");
+                Semaforo.semaforoBocadillos.acquire();
                 VariablesComunes.bocadillosMostrador++;
+                Semaforo.semaforoBocadillos.release();
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }

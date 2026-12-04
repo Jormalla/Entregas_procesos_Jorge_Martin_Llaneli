@@ -33,38 +33,45 @@ public class Cliente implements Runnable {
         }
     }
 
-    private int cogerAlimento(int cantidadMostrador, int contadorVendidas) throws InterruptedException {
-        int alimentosCogidos = 0;
-        while (cantidadAlimento != 0) {
-            if (cantidadMostrador >= cantidadAlimento) {
-                cantidadMostrador -= cantidadAlimento;
-                contadorVendidas += cantidadAlimento;
-                alimentosCogidos += cantidadAlimento;
-                cantidadAlimento = 0;
-            } else {
-                cantidadAlimento -= cantidadMostrador;
-                alimentosCogidos += cantidadMostrador;
-                contadorVendidas += cantidadMostrador;
-                cantidadMostrador = 0;
-                Thread.sleep(10000);
-            }
-        }
-
-        return alimentosCogidos;
-    }
-
     private void cogerProductoElegido() throws InterruptedException {
+        int alimentosCogidos = 0;
         // ====== PIZZA =======
         if (tipoAlimento.equals("pizza")) {
             System.out.println("Cliente " + idCliente + ": Cogiendo pizzas ...");
-            int alimentosCogidos = cogerAlimento(VariablesComunes.pizzasMostrador, VariablesComunes.pizzasVendidas);
+
+            while (cantidadAlimento != 0) {
+                if (VariablesComunes.pizzasMostrador >= cantidadAlimento) {
+                    VariablesComunes.pizzasMostrador -= cantidadAlimento;
+                    VariablesComunes.pizzasVendidas += cantidadAlimento;
+                    alimentosCogidos += cantidadAlimento;
+                    cantidadAlimento = 0;
+                } else {
+                    cantidadAlimento -= VariablesComunes.pizzasMostrador;
+                    alimentosCogidos += VariablesComunes.pizzasMostrador;
+                    VariablesComunes.pizzasVendidas += VariablesComunes.pizzasMostrador;
+                    VariablesComunes.pizzasMostrador = 0;
+                    Thread.sleep(10000);
+                }
+            }
             cantidadAPagar = alimentosCogidos * VariablesComunes.PRECIO_PIZZAS;
 
             // ====== BOCADILLO ========
         } else {
             System.out.println("Cliente " + idCliente + ": Cogiendo bocadillos ...");
-            int alimentosCogidos = cogerAlimento(VariablesComunes.bocadillosMostrador,
-                    VariablesComunes.bocadillosVendidos);
+            while (cantidadAlimento != 0) {
+                if (VariablesComunes.bocadillosMostrador >= cantidadAlimento) {
+                    VariablesComunes.bocadillosMostrador -= cantidadAlimento;
+                    VariablesComunes.bocadillosVendidos += cantidadAlimento;
+                    alimentosCogidos += cantidadAlimento;
+                    cantidadAlimento = 0;
+                } else {
+                    cantidadAlimento -= VariablesComunes.bocadillosMostrador;
+                    alimentosCogidos += VariablesComunes.bocadillosMostrador;
+                    VariablesComunes.bocadillosVendidos += VariablesComunes.bocadillosMostrador;
+                    VariablesComunes.bocadillosMostrador = 0;
+                    Thread.sleep(10000);
+                }
+            }
             cantidadAPagar = alimentosCogidos * VariablesComunes.PRECIO_BOCADILLOS;
 
         }

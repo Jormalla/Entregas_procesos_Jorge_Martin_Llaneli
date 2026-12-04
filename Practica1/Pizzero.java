@@ -29,7 +29,9 @@ public class Pizzero implements Runnable {
                 ponerIngredientes();
                 cocinar();
                 System.out.println("Pizzero: PIZZA TERMINADA");
+                Semaforo.semaforoPizza.acquire();
                 VariablesComunes.pizzasMostrador++;
+                Semaforo.semaforoPizza.release();
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
