@@ -75,13 +75,13 @@ public class Restaurante {
 
         return numeroAComprobar;
     }
+    // ======================= MAIN ========================
 
     public static void main(String[] args) throws InterruptedException {
 
         Semaforo.semaforoBocadillos = new Semaphore(1);
         Semaforo.semaforoCaja = new Semaphore(1);
         Semaforo.semaforoPizza = new Semaphore(1);
-        Semaforo.semaforoCierreRestaurante = new Semaphore(1);
 
         Scanner scanner = new Scanner(System.in);
         // Pide los datos
@@ -89,7 +89,7 @@ public class Restaurante {
                 "¡ERROR! Debes ingresar un número positivo", scanner);
 
         scanner.close();
-
+        System.out.println("======== RESTAURANTE ABIERTO =======");
         // Cocineros
         Thread hiloBocatero = new Thread(new Bocatero());
         Thread hiloPizzero = new Thread(new Pizzero());
@@ -111,13 +111,14 @@ public class Restaurante {
 
         // Cerrar el restaurante antes de interrumpir
         VariablesComunes.restauranteAbierto = false;
+        System.out.println("===== RESTAURANTE CERRADO ====");
 
         // Esperar a que terminen los cocineros
         hiloPizzero.join();
         hiloBocatero.join();
 
         // Muestra el resultado
-        System.out.println("CAJA: " + VariablesComunes.caja + " €");
+        System.out.println("CAJA: " + VariablesComunes.caja + " EUROS");
         System.out.println("PIZZAS VENDIDAS: " + VariablesComunes.pizzasVendidas);
         System.out.println("BOCADILLOS VENDIDOS: " + VariablesComunes.bocadillosVendidos);
 

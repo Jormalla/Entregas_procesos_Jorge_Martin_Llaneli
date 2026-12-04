@@ -1,6 +1,5 @@
 package Practica1;
 
-import java.util.concurrent.Semaphore;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class Cliente implements Runnable {
@@ -23,23 +22,31 @@ public class Cliente implements Runnable {
         cantidadAlimentoQueQuiere = (int) (Math.random() * CANTIDAD_MAXIMA) + CANTIDAD_MINIMA;
         System.out.println("Cliente " + idCliente + ": Decidiendo que comer ...");
         Thread.sleep(10000);
+        System.out.println(
+                "Cliente " + idCliente + ": Decide comer " + cantidadAlimentoQueQuiere + " " + tipoAlimento + "s");
     }
 
     // Método que simula la decisión de coger pizzas del mostrador
     private void cogerPizzas() throws InterruptedException {
         while (cantidadQueTiene < cantidadAlimentoQueQuiere) {
             Semaforo.semaforoPizza.acquire();
+            int faltan = cantidadAlimentoQueQuiere - cantidadQueTiene;
             // Hay de sobra
-            if (VariablesComunes.pizzasMostrador >= cantidadAlimentoQueQuiere) {
+            if (VariablesComunes.pizzasMostrador >= faltan) {
+                System.out.println(
+                        "Cliente " + idCliente + ": Cogiendo las pizzas del mostrador ... (no le falta ninguna)");
                 cantidadQueTiene = cantidadAlimentoQueQuiere;
-                VariablesComunes.pizzasMostrador -= cantidadAlimentoQueQuiere;
-                VariablesComunes.pizzasVendidas += cantidadQueTiene;
+                VariablesComunes.pizzasMostrador -= faltan;
+                VariablesComunes.pizzasVendidas += faltan;
                 Semaforo.semaforoPizza.release();
                 // Faltan en el mostrador - coge lo que puede - espera 10 segundos
             } else {
                 cantidadQueTiene += VariablesComunes.pizzasMostrador;
                 VariablesComunes.pizzasVendidas += VariablesComunes.pizzasMostrador;
+                System.out.println("Cliente " + idCliente + ": Cogiendo las pizzas del mostrador ... ( "
+                        + cantidadQueTiene + " de " + cantidadAlimentoQueQuiere + ")");
                 VariablesComunes.pizzasMostrador = 0;
+                System.out.println("Cliente " + idCliente + ": Saliendo de la cola y esperando 10 segundos ...");
                 Semaforo.semaforoPizza.release();
                 Thread.sleep(10000);
             }
@@ -50,17 +57,23 @@ public class Cliente implements Runnable {
     private void cogerBocadillos() throws InterruptedException {
         while (cantidadQueTiene < cantidadAlimentoQueQuiere) {
             Semaforo.semaforoBocadillos.acquire();
+            int faltan = cantidadAlimentoQueQuiere - cantidadQueTiene;
             // Hay de sobra
-            if (VariablesComunes.bocadillosMostrador >= cantidadAlimentoQueQuiere) {
+            if (VariablesComunes.bocadillosMostrador >= faltan) {
+                System.out.println(
+                        "Cliente " + idCliente + ": Cogiendo los bocadillos del mostrador ... (no le falta ninguna)");
                 cantidadQueTiene = cantidadAlimentoQueQuiere;
-                VariablesComunes.bocadillosMostrador -= cantidadAlimentoQueQuiere;
-                VariablesComunes.bocadillosVendidos += cantidadQueTiene;
+                VariablesComunes.bocadillosMostrador -= faltan;
+                VariablesComunes.bocadillosVendidos += faltan;
                 Semaforo.semaforoBocadillos.release();
                 // Faltan en el mostrador - coge lo que puede - espera 10 segundos
             } else {
                 cantidadQueTiene += VariablesComunes.bocadillosMostrador;
                 VariablesComunes.bocadillosVendidos += VariablesComunes.bocadillosMostrador;
+                System.out.println("Cliente " + idCliente + ": Cogiendo los bocadillos del mostrador ... ( "
+                        + cantidadQueTiene + " de " + cantidadAlimentoQueQuiere + ")");
                 VariablesComunes.bocadillosMostrador = 0;
+                System.out.println("Cliente " + idCliente + ": Saliendo de la cola y esperando 10 segundos ...");
                 Semaforo.semaforoBocadillos.release();
                 Thread.sleep(10000);
             }
@@ -69,12 +82,14 @@ public class Cliente implements Runnable {
 
     // Simula el pago en la caja
     private void pagarEnCaja() {
-        System.out.println("Cliente " + idCliente + ": PAGANDO EN CAJA");
+        int cantidadAPagar = 0;
         if (tipoAlimento.equals("pizza")) {
-            VariablesComunes.caja += cantidadQueTiene * VariablesComunes.PRECIO_BOCADILLOS;
+            cantidadAPagar = cantidadQueTiene * VariablesComunes.PRECIO_PIZZAS;
         } else {
-            VariablesComunes.caja += cantidadQueTiene * VariablesComunes.PRECIO_BOCADILLOS;
+            cantidadAPagar = cantidadQueTiene * VariablesComunes.PRECIO_BOCADILLOS;
         }
+        VariablesComunes.caja += cantidadAPagar;
+        System.out.println("Cliente " + idCliente + ": PAGANDO EN CAJA " + cantidadAPagar + " EUROS");
 
     }
 
@@ -87,6 +102,7 @@ public class Cliente implements Runnable {
             } else {
                 cogerBocadillos();
             }
+            pagarEnCaja();
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
