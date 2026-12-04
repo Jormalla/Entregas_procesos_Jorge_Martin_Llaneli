@@ -109,7 +109,11 @@ public class Restaurante {
             hilo.join();
         }
 
-        // Despertar a los cocineros por si están bloqueados en un acquire() o un sleep()
+        // Cerrar el restaurante antes de interrumpir
+        VariablesComunes.restauranteAbierto = false;
+
+        // Despertar a los cocineros por si están bloqueados en un acquire() o un
+        // sleep()
         hiloPizzero.interrupt();
         hiloBocatero.interrupt();
 
