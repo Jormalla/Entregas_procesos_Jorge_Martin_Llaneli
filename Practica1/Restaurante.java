@@ -80,7 +80,6 @@ public class Restaurante {
     public static void main(String[] args) throws InterruptedException {
 
         Semaforo.semaforoBocadillos = new Semaphore(1);
-        Semaforo.semaforoCaja = new Semaphore(1);
         Semaforo.semaforoPizza = new Semaphore(1);
 
         Scanner scanner = new Scanner(System.in);
