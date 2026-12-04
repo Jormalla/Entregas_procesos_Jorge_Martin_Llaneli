@@ -6,26 +6,25 @@ public class Pizzero implements Runnable {
 
     }
 
-    public void estirarMasa() throws InterruptedException {
+    private void estirarMasa() throws InterruptedException {
         Thread.sleep(2000);
     }
 
-    public void ponerIngredientes() throws InterruptedException {
+    private void ponerIngredientes() throws InterruptedException {
         Thread.sleep(1000);
     }
 
-    public void cocinar() throws InterruptedException {
+    private void cocinar() throws InterruptedException {
         Thread.sleep(5000);
     }
 
     @Override
     public void run() {
         try {
-            VariablesComunes.semaforoPizzas.acquire();
             estirarMasa();
             ponerIngredientes();
             cocinar();
-            VariablesComunes.semaforoPizzas.release();
+            VariablesComunes.pizzasHechas++;
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
