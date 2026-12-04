@@ -28,6 +28,7 @@ public class Bocatero implements Runnable {
             ponerMayonesa();
             ponerRestoIngredientes();
             envolverBocadillo();
+            VariablesComunes.bocadillosMostrador++;
         } catch (InterruptedException e) {
             e.printStackTrace();
         }

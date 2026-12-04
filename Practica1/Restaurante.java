@@ -76,6 +76,8 @@ public class Restaurante {
     public static void main(String[] args) {
         final int PRECIO_PIZZAS = 12;
         final int PRECIO_BOCADILLOS = 6;
+        final int CANTIDAD_MAXIMA = 5;
+        
         Scanner scanner = new Scanner(System.in);
         // Pide los datos
         int cantidadClientes = pideNumeroEnteroPositivo("Introduce el número de clientes",
