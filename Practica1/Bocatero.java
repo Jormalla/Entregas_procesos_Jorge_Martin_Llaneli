@@ -27,15 +27,17 @@ public class Bocatero implements Runnable {
 
     @Override
     public void run() {
-        try {
-            cortarPan();
-            ponerMayonesa();
-            ponerRestoIngredientes();
-            envolverBocadillo();
-            System.out.println("Bocatero: BOCADILLO TERMINADO");
-            VariablesComunes.bocadillosMostrador++;
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+        while (VariablesComunes.restauranteAbierto) {
+            try {
+                cortarPan();
+                ponerMayonesa();
+                ponerRestoIngredientes();
+                envolverBocadillo();
+                System.out.println("Bocatero: BOCADILLO TERMINADO");
+                VariablesComunes.bocadillosMostrador++;
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
     }
 }

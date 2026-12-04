@@ -23,15 +23,18 @@ public class Pizzero implements Runnable {
 
     @Override
     public void run() {
-        try {
-            estirarMasa();
-            ponerIngredientes();
-            cocinar();
-            System.out.println("Pizzero: PIZZA TERMINADA");
-            VariablesComunes.pizzasMostrador++;
-        } catch (InterruptedException e) {
-            e.printStackTrace();
+        while (VariablesComunes.restauranteAbierto) {
+            try {
+                estirarMasa();
+                ponerIngredientes();
+                cocinar();
+                System.out.println("Pizzero: PIZZA TERMINADA");
+                VariablesComunes.pizzasMostrador++;
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
         }
+
     }
 
 }
