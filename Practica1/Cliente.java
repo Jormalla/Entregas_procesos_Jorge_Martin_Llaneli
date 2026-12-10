@@ -4,7 +4,7 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class Cliente implements Runnable {
     private String tipoAlimento;
-    private static final int CANTIDAD_MAXIMA = 5;
+    private static final int CANTIDAD_MAXIMA = 4;
     private static final int CANTIDAD_MINIMA = 1;
     private int cantidadAlimentoQueQuiere;
     private int cantidadQueTiene = 0;
@@ -81,14 +81,16 @@ public class Cliente implements Runnable {
     }
 
     // Simula el pago en la caja
-    private void pagarEnCaja() {
+    private void pagarEnCaja() throws InterruptedException {
         int cantidadAPagar = 0;
         if (tipoAlimento.equals("pizza")) {
             cantidadAPagar = cantidadQueTiene * VariablesComunes.PRECIO_PIZZAS;
         } else {
             cantidadAPagar = cantidadQueTiene * VariablesComunes.PRECIO_BOCADILLOS;
         }
+        Semaforo.semaforoCaja.acquire();
         VariablesComunes.caja += cantidadAPagar;
+        Semaforo.semaforoCaja.release();
         System.out.println("Cliente " + idCliente + ": PAGANDO EN CAJA " + cantidadAPagar + " EUROS");
 
     }

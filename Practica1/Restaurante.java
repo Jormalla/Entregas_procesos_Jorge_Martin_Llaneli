@@ -81,6 +81,7 @@ public class Restaurante {
 
         Semaforo.semaforoBocadillos = new Semaphore(1);
         Semaforo.semaforoPizza = new Semaphore(1);
+        Semaforo.semaforoCaja = new Semaphore(1);
 
         Scanner scanner = new Scanner(System.in);
         // Pide los datos
